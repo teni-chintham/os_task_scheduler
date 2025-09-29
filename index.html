@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CPU Task Scheduler Simulator</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+
+<body>
+    <header>
+        <h1>CPU Task Scheduler Simulator</h1>
+        <p>Build and simulate classic CPU scheduling algorithms in your browser.</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <div class="card">
+                <h2>1) Add Tasks</h2>
+                <form id="task-form">
+                <div class="row">
+                    <label for="pid">Process ID</label>
+                    <input id="pid" type="text" placeholder="P1" required/>
+                </div>
+                <div class="row">
+                    <label for="arrival">Arrival Time</label>
+                    <input id="arrival" type="number" min="0" step="1" value="0" required/>
+                </div>
+                <div class="row">
+                    <label for="burst">Burst Time</label>
+                    <input id="burst" type="number" min="1" step="1" value="5" required/>
+                </div>
+                <div class="row">
+                    <label for="priority">Priority (1 = Highest)</label>
+                    <input id="priority" type="number" min="1" step="1" value="1"/>
+                </div>
+                <div class="row actions">
+                    <button type="submit">Add</button>
+                    <button type="button" id="btn-clear">Clear</button>
+                    <button type="button" id="btn-sample">Sample</button>
+                    <button type="button" id="btn-import">Import</button>
+                    <button type="button" id="btn-export">Export</button>
+                </div>
+                </form>
+                <div class="hint">Tip: Priority is optional unless you run Priority scheduling.</div>
+            </div>
+
+            <div class="card">
+                <h2>2) Choose Algorithm</h2>
+                <div class="row">
+                    <label for="algo">Algorithm</label>
+                    <select id="algo">
+                    <option value="FCFS">FCFS (First-Come, First-Served)</option>
+                    <option value="SJF">SJF (Shortest Job First, non-preemptive)</option>
+                    <option value="SRTF">SRTF (Shortest Remaining Time First, preemptive SJF)</option>
+                    <option value="PRIORITY">Priority (non-preemptive)</option>
+                    <option value="PRIORITY_PRE">Priority (preemptive)</option>
+                    <option value="RR">Round Robin</option>
+                    </select>
+                </div>
+                <div class="row" id="quantum-row" style="display:none;">
+                    <label for="quantum">Time Quantum</label>
+                    <input id="quantum" type="number" min="1" step="1" value="2"/>
+                </div>
+                <div class="row actions">
+                    <button id="btn-run">Run</button>
+                    <button id="btn-reset">Reset Chart</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card table-card">
+                <h2>Tasks</h2>
+                <table id="tasks-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Priority</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="card gantt-card">
+                <h2>Gantt Chart</h2>
+                <canvas id="gantt" width="1000" height="180" aria-label="Gantt chart"></canvas>
+                <div class="legend" id="legend"></div>
+            </div>
+
+            <div class="card results-card">
+                <h2>Results</h2>
+                <div id="results"></div>
+                <table id="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Start</th>
+                            <th>Completion</th>
+                            <th>Turnaround</th>
+                            <th>Waiting</th>
+                            <th>Response</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Built by Teni, Abhiraj, Tanmay • <a href="#" target="_blank" rel="noreferrer noopener">Scheduling basics</a></span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
